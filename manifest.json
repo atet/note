@@ -1,6 +1,6 @@
 {
-  "name": "PWA Local Notes",
-  "short_name": "Notes",
+  "name": "Simply Notes",
+  "short_name": "Simply Notes",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",

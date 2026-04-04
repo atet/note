@@ -1,5 +1,5 @@
 // INCREMENT THIS VERSION NUMBER EVERY TIME YOU UPDATE YOUR HTML/JS/CSS!
-const CACHE_NAME = 'notes-cache-v3'; 
+const CACHE_NAME = 'notes-cache-v4'; 
 
 const ASSETS_TO_CACHE = [
     './', // Good practice to cache the root path
