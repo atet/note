@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWA Notes</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; height: 100vh; margin: 0; padding: 10px; box-sizing: border-box; }
+        textarea { flex-grow: 1; margin-bottom: 10px; padding: 10px; font-size: 16px; }
+        button { padding: 10px; font-size: 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>Secure Local Notes</h2>
+    <textarea id="noteInput" placeholder="Type your markdown here..."></textarea>
+    <button onclick="saveNote()">Save Note Locally</button>
+
+    <script>
+        // Load note from local storage on startup
+        document.getElementById('noteInput').value = localStorage.getItem('pwa_note') || '';
+
+        function saveNote() {
+            localStorage.setItem('pwa_note', document.getElementById('noteInput').value);
+            alert('Saved locally!');
+        }
+
+        // Register the Service Worker for offline capabilities
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(registration => {
+                    console.log("Service Worker Registered with scope:", registration.scope);
+                })
+                .catch(error => {
+                    console.error("Service Worker Registration failed:", error);
+                });
+        }
+    </script>
+</body>
+</html>
